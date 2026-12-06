@@ -1,0 +1,350 @@
+{
+  "archive_id": "2026-W49",
+  "generated_at": "2026-12-06T12:24:05.838420+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "stats": {
+    "topic_count": 5,
+    "mains_count": 5,
+    "prelims_count": 3
+  },
+  "topics": [
+    {
+      "topic_id": "2026-W49-T1",
+      "title": "RBI Releases Results of Forward Looking Surveys and Draft Framework for Issuance of Bonds by Banks",
+      "cluster": "Monetary Policy, RBI & Banking",
+      "priority_domain": "RBI",
+      "gs_papers": [
+        "GS3"
+      ],
+      "keywords": [
+        "RBI",
+        "Forward Looking Surveys",
+        "Bank Bonds",
+        "Draft Framework",
+        "Monetary Policy",
+        "Banking Regulation"
+      ],
+      "mains_depth_rationale": "This topic merits 1 focused Mains question as it deals directly with central banking policy tools, monetary transmission, and banking sector resource mobilization under GS Paper III.",
+      "sources": [
+        "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132",
+        "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64123"
+      ]
+    },
+    {
+      "topic_id": "2026-W49-T2",
+      "title": "Experts Call for Standalone AI Law and Balanced Tech Governance Amid Global Regulatory Shifts",
+      "cluster": "Artificial Intelligence & Tech Governance",
+      "priority_domain": "AI",
+      "gs_papers": [
+        "GS2",
+        "GS3"
+      ],
+      "keywords": [
+        "Artificial Intelligence Regulation",
+        "Standalone AI Law",
+        "Tech Governance",
+        "India AI Mission",
+        "Data Privacy and Ethics"
+      ],
+      "mains_depth_rationale": "This topic merits 1 distinct Mains question focusing on the regulatory balance required between fostering innovation and ensuring ethical AI governance through a standalone legislative framework.",
+      "sources": [
+        "https://indianexpress.com/article/explained/explained-ai/ai-wont-be-truly-useful-without-language-expert-explains-10993125/",
+        "https://www.thehindu.com/news/cities/chennai/experts-call-for-standalone-ai-law-caution-against-over-regulation/article71781287.ece"
+      ]
+    },
+    {
+      "topic_id": "2026-W49-T3",
+      "title": "Ayushman Bharat PM-JAY Reaches Milestone of 50 Crore Cards as Experts Discuss Inclusion of Advanced Therapies",
+      "cluster": "Social Justice, Health & Education",
+      "priority_domain": "PIB",
+      "gs_papers": [
+        "GS2"
+      ],
+      "keywords": [
+        "Ayushman Bharat PM-JAY",
+        "Universal Health Coverage",
+        "PM-JAY 70+",
+        "Advanced Therapies",
+        "Health Sector Governance"
+      ],
+      "mains_depth_rationale": "This topic merits 1 distinct Mains question because it intersects large-scale welfare administration with evolving healthcare governance and the necessity of incorporating advanced medical technologies into public health frameworks.",
+      "sources": [
+        "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2346196",
+        "https://www.thehindu.com/news/national/experts-call-for-inclusion-of-haematology-as-separate-code-in-ayushman-bharat-scheme/article71780688.ece"
+      ]
+    },
+    {
+      "topic_id": "2026-W49-T4",
+      "title": "Indian Oil Approves Green Ammonia and Petrochemical Projects Worth \u20b916,649 Crore",
+      "cluster": "Climate Change, Energy & Biodiversity",
+      "priority_domain": "General",
+      "gs_papers": [
+        "GS3"
+      ],
+      "keywords": [
+        "Green Ammonia",
+        "Indian Oil Corporation",
+        "Petrochemicals",
+        "Energy Transition",
+        "Sustainable Development",
+        "National Green Hydrogen Mission"
+      ],
+      "mains_depth_rationale": "This topic merits 1 distinct Mains question focusing on India's energy transition, the role of PSUs in achieving net-zero targets, and the strategic significance of green ammonia in decarbonizing heavy industries.",
+      "sources": [
+        "https://www.thehindu.com/business/Industry/indian-oil-approves-projects-worth-16649-crore-for-green-ammonia-petrochemicals/article71783573.ece"
+      ]
+    },
+    {
+      "topic_id": "2026-W49-T5",
+      "title": "APEDA Facilitates First Export of Organic Certified Chamomile Flowers from Chhattisgarh to Germany",
+      "cluster": "Agriculture, MSP & Food Security",
+      "priority_domain": "AGRI",
+      "gs_papers": [
+        "GS3"
+      ],
+      "keywords": [
+        "APEDA",
+        "Organic Farming",
+        "Chamomile Flowers",
+        "Chhattisgarh Export",
+        "Farm Diversification",
+        "Agriculture Export"
+      ],
+      "mains_depth_rationale": "This topic merits 1 distinct Mains question focusing on agricultural diversification, export promotion of non-traditional high-value crops, and the role of bodies like APEDA in integrating small farmers into global value chains.",
+      "sources": [
+        "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2346197"
+      ]
+    }
+  ],
+  "mains_questions": [
+    {
+      "id": "2026-W49-T2-M1",
+      "generation_context": {
+        "week_id": "2026-W49",
+        "topic_id": "2026-W49-T2",
+        "cluster": "Artificial Intelligence & Tech Governance",
+        "priority_domain": "AI"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Examine",
+      "angle": "Policy & Governance",
+      "question": "Examine the arguments for a standalone legislation on Artificial Intelligence in India. How can the government balance robust safety frameworks with the need to foster technological innovation?",
+      "outline": {
+        "intro": "Define AI governance in the current technological landscape and highlight the growing consensus for dedicated legal frameworks beyond traditional IT acts.",
+        "body_dimensions": [
+          "Limitations of existing laws (IT Act, DPDPA 2023) in handling autonomous systems, algorithmic bias, and intellectual property.",
+          "Risks of over-regulation: Stifling start-up ecosystems, slowing down the India AI Mission, and capital flight.",
+          "Need for sector-specific guardrails, ethical accountability, and transparent algorithmic audits.",
+          "Ensuring linguistic and socio-cultural inclusivity in AI training datasets."
+        ],
+        "way_forward": "Adopt an agile, risk-based regulatory framework that protects citizens while incentivizing research, development, and indigenous capacity building."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 1,
+      "priority_tier": "Must Write (Top 2)",
+      "ranking_reason": "AI governance and standalone legislation represent an urgent, multi-dimensional policy theme spanning GS-2 and GS-3 with high probability for Mains."
+    },
+    {
+      "id": "2026-W49-T3-M1",
+      "generation_context": {
+        "week_id": "2026-W49",
+        "topic_id": "2026-W49-T3",
+        "cluster": "Social Justice, Health & Education",
+        "priority_domain": "PIB"
+      },
+      "paper": "GS2",
+      "word_limit": 250,
+      "directive": "Examine",
+      "angle": "Universal Health Coverage and Policy Expansion",
+      "question": "Examine the significance of the Ayushman Bharat PM-JAY in achieving Universal Health Coverage in India. Discuss the challenges in incorporating advanced therapies and specialized medical codes into public health insurance packages.",
+      "outline": {
+        "intro": "Define Ayushman Bharat PM-JAY and highlight its recent milestone of 50 crore cards along with the universal inclusion of senior citizens above 70 years.",
+        "body_dimensions": [
+          "Role of PM-JAY in mitigating out-of-pocket expenditure (OOPE) for vulnerable sections.",
+          "Significance of expanding coverage to include geriatric populations (PM-JAY 70+).",
+          "Challenges regarding the inclusion of advanced therapies (e.g., hematology, rare diseases) due to cost caps and structural limitations of Health Benefit Packages (HBPs).",
+          "Need for empanelment reforms and strengthening public-private partnerships to sustain advanced care."
+        ],
+        "way_forward": "Recommend regular revision of Health Benefit Packages based on epidemiological shifts, enhanced budgetary allocations, and robust quality monitoring to balance affordability with advanced clinical standards."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 2,
+      "priority_tier": "Must Write (Top 2)",
+      "ranking_reason": "Universal Health Coverage and welfare administration under Ayushman Bharat PM-JAY is a core social justice theme frequently tested in UPSC GS-2."
+    },
+    {
+      "id": "2026-W49-T1-M1",
+      "generation_context": {
+        "week_id": "2026-W49",
+        "topic_id": "2026-W49-T1",
+        "cluster": "Monetary Policy, RBI & Banking",
+        "priority_domain": "RBI"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Discuss",
+      "angle": "Banking Regulation and Monetary Policy",
+      "question": "Discuss the significance of RBI's forward-looking surveys in monetary policy formulation. Also, examine how the draft framework for the issuance of bonds by banks can help in deepening India's corporate bond market.",
+      "outline": {
+        "intro": "Define the role of the RBI as the central bank and introduce its dual focus on inflation targeting and financial stability through forward-looking data and regulatory frameworks.",
+        "body_dimensions": [
+          "Role of forward-looking surveys (consumer confidence, inflation expectations) in enabling proactive monetary policy rather than reactive measures.",
+          "Significance of the draft framework for bank bond issuance in mobilizing long-term capital for infrastructure and development.",
+          "Challenges in the domestic bond market such as lack of liquidity in lower-rated bonds and heavy reliance on bank credit."
+        ],
+        "way_forward": "Suggest measures for wider institutional participation, better credit rating mechanisms, and aligning regulatory guidelines to foster a resilient and deep corporate bond market in India."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 3,
+      "priority_tier": "Good Practice",
+      "ranking_reason": "Central banking tools and corporate bond market deepening are important structural economic topics under GS-3."
+    },
+    {
+      "id": "2026-W49-T4-M1",
+      "generation_context": {
+        "week_id": "2026-W49",
+        "topic_id": "2026-W49-T4",
+        "cluster": "Climate Change, Energy & Biodiversity",
+        "priority_domain": "General"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Examine",
+      "angle": "Energy Transition and Industrial Decarbonization",
+      "question": "Examine the strategic significance of investments in green ammonia and petrochemical projects by public sector undertakings in India's journey towards net-zero emissions.",
+      "outline": {
+        "intro": "Define green ammonia and highlight recent major investments by entities like Indian Oil Corporation in line with India's climate commitments.",
+        "body_dimensions": [
+          "Decarbonization of hard-to-abate sectors such as fertilizers and chemicals.",
+          "Synergy with the National Green Hydrogen Mission and reduction of fossil fuel imports.",
+          "Technological and financial challenges in scaling up green hydrogen and ammonia production.",
+          "Role of PSUs in driving capital expenditure for sustainable energy transition."
+        ],
+        "way_forward": "Emphasize the need for supportive regulatory frameworks, viability gap funding, and robust infrastructure to make green derivatives economically competitive."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 4,
+      "priority_tier": "Good Practice",
+      "ranking_reason": "Green ammonia and energy transition align directly with India's net-zero commitments and sustainable development goals."
+    },
+    {
+      "id": "2026-W49-T5-M1",
+      "generation_context": {
+        "week_id": "2026-W49",
+        "topic_id": "2026-W49-T5",
+        "cluster": "Agriculture, MSP & Food Security",
+        "priority_domain": "AGRI"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Discuss",
+      "angle": "Agricultural Diversification and Export Promotion",
+      "question": "Discuss the significance of diversifying towards high-value medicinal and aromatic crops in India's agrarian economy. How do export promotion bodies like APEDA facilitate global market access for indigenous organic produce?",
+      "outline": {
+        "intro": "Define agricultural diversification and introduce the recent milestone of organic chamomile exports from Chhattisgarh to Germany via APEDA.",
+        "body_dimensions": [
+          "Economic benefits: Higher returns for farmers, doubling farm incomes, and tapping into the lucrative global organic market.",
+          "Ecological and Regional benefits: Suitability for tribal/arid regions (like Chhattisgarh), promotion of sustainable chemical-free farming.",
+          "Institutional Role of APEDA: Ensuring adherence to international sanitary and phytosanitary (SPS) standards, traceability, and brand building.",
+          "Challenges: Certification costs, lack of cold-chain infrastructure in remote areas, and stringent compliance requirements in the EU."
+        ],
+        "way_forward": "Strengthening cluster-based organic farming, streamlining certification processes, enhancing laboratory testing infrastructure, and leveraging bilateral trade agreements to boost agri-exports."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 5,
+      "priority_tier": "Read Outline Only",
+      "ranking_reason": "Agricultural diversification and export promotion via APEDA represent standard micro-level economic themes."
+    }
+  ],
+  "prelims_mcqs": [
+    {
+      "id": "2026-W49-PRE-01",
+      "source_topic_id": "2026-W49-T3",
+      "subject": "Polity",
+      "question_type": "Multi-Statement",
+      "question": "Consider the following statements regarding the Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY): 1. The scheme is fully funded and implemented directly by the respective state governments without central financial assistance. 2. The recent expansion of the scheme covers all senior citizens aged 70 and above irrespective of their socio-economic status. 3. The National Health Authority (NHA) functions as the apex decision-making body for its implementation. Which of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer_index": 1,
+      "explanation": "Statement 1 is incorrect because AB PM-JAY is a centrally sponsored scheme funded jointly by the central and state governments. Statement 2 is correct as the scheme has been expanded to cover all senior citizens aged 70+ irrespective of income. Statement 3 is correct as the National Health Authority (NHA) is the apex body responsible for implementing AB PM-JAY.",
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      }
+    },
+    {
+      "id": "2026-W49-PRE-02",
+      "source_topic_id": "2026-W49-T4",
+      "subject": "Environment",
+      "question_type": "Multi-Statement",
+      "question": "With reference to Green Ammonia, consider the following statements: 1. Green ammonia is produced using green hydrogen derived from water electrolysis powered exclusively by fossil fuels with carbon capture. 2. It serves as a critical zero-carbon feedstock for decarbonizing the fertilizer industry and heavy transport. 3. India's National Green Hydrogen Mission specifically incentivizes the production of green ammonia. Which of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer_index": 1,
+      "explanation": "Statement 1 is incorrect because green ammonia uses hydrogen derived from renewable energy sources, not fossil fuels. Statement 2 is correct as it decarbonizes hard-to-abate sectors like fertilizers. Statement 3 is correct as green ammonia is a core focus area under the National Green Hydrogen Mission.",
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      }
+    },
+    {
+      "id": "2026-W49-PRE-03",
+      "source_topic_id": "2026-W49-T5",
+      "subject": "Agriculture",
+      "question_type": "Multi-Statement",
+      "question": "Consider the following statements regarding the Agricultural and Processed Food Products Export Development Authority (APEDA): 1. APEDA is a statutory body established under an Act of Parliament enacted in 1985. 2. It functions under the administrative control of the Ministry of Agriculture and Farmers Welfare. 3. The export of organic products from India is regulated under standards monitored and accredited by APEDA. Which of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer_index": 1,
+      "explanation": "Statement 1 is correct; APEDA was established under the Agricultural and Processed Food Products Export Development Authority Act, 1985. Statement 2 is incorrect because APEDA functions under the Ministry of Commerce and Industry, not the Ministry of Agriculture. Statement 3 is correct as organic certification and exports (NPOP) are overseen by APEDA.",
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      }
+    }
+  ],
+  "prelims_rapid_fire": [
+    "The Reserve Bank of India conducts forward-looking surveys such as the Consumer Confidence Survey and Inflation Expectations Survey of Households as key inputs for the MPC.",
+    "Green ammonia production relies on green hydrogen generated via water electrolysis powered by renewable energy sources.",
+    "The National Green Hydrogen Mission aims to establish significant domestic production capacity for green hydrogen and its derivatives by 2030.",
+    "APEDA operates under the administrative control of the Ministry of Commerce and Industry and implements the National Programme for Organic Production (NPOP).",
+    "The National Health Authority (NHA) is the apex implementation agency for the Ayushman Bharat PM-JAY health insurance scheme.",
+    "The Kimberley Process Certification Scheme regulates the international trade of rough diamonds to prevent conflict diamonds from entering mainstream markets."
+  ]
+}
