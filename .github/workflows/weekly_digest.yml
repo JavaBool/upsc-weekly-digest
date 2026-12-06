@@ -1,0 +1,53 @@
+name: Weekly UPSC Digest Agent
+
+on:
+  schedule:
+    # Every Sunday at 03:17 UTC (8:47 AM IST)
+    - cron: '17 3 * * 0'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Overwrite existing digest for the current week'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run weekly UPSC agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python agent.py --force
+          else
+            python agent.py
+          fi
+
+      - name: Commit and push generated digest
+        run: |
+          git config user.name "UPSC Digest Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/data/
+          if git diff --staged --quiet; then
+            echo "No new changes to commit."
+            exit 0
+          fi
+          git commit -m "digest: update weekly UPSC archive"
+          git pull --rebase origin main
+          git push
