@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC Weekly Digest</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">UPSC</span>
+        <div>
+          <h1>Weekly Digest</h1>
+          <p class="subtitle" id="week-meta">Loading archive…</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="sr-only" for="week-select">Select Week</label>
+        <select id="week-select" class="select"></select>
+        <button id="mark-read-btn" class="btn btn-outline" type="button">Mark Read</button>
+        <button id="theme-toggle" class="btn btn-icon" type="button" title="Toggle theme" aria-label="Toggle theme">☀️</button>
+      </div>
+    </div>
+
+    <nav class="tabs-bar">
+      <div class="container tabs" role="tablist">
+        <button class="tab active" data-tab="reader" role="tab" aria-selected="true">Weekly Reader</button>
+        <button class="tab" data-tab="mains" role="tab" aria-selected="false">Ranked Mains <span class="pill" id="mains-pill">0</span></button>
+        <button class="tab" data-tab="prelims" role="tab" aria-selected="false">Prelims Sprint <span class="pill" id="prelims-pill">0</span></button>
+        <button class="tab" data-tab="archive" role="tab" aria-selected="false">Archive &amp; Clusters</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <!-- TAB 1: WEEKLY READER -->
+    <section id="tab-reader" class="tab-panel active">
+      <div class="reader-layout">
+        <aside class="toc-card" id="reader-toc">
+          <h3>Topics This Week</h3>
+          <ul id="toc-list"></ul>
+        </aside>
+        <article class="prose-card" id="markdown-body">
+          <p class="muted">Loading weekly digest…</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: RANKED MAINS DESK -->
+    <section id="tab-mains" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Must Write This Week (Top 2)</h2>
+          <p class="muted">Highest-yield GS prompts ranked by multi-dimensionality and exam relevance.</p>
+        </div>
+        <div class="progress-chip" id="mains-progress">0 / 0 practiced</div>
+      </div>
+      <div id="mains-top" class="card-stack"></div>
+
+      <div class="section-header spaced">
+        <div>
+          <h2>Additional Questions (Read Outlines)</h2>
+          <p class="muted">Lower-priority angles archived for quick outline revision and 2027 audit tracking.</p>
+        </div>
+      </div>
+      <div id="mains-rest" class="card-stack"></div>
+    </section>
+
+    <!-- TAB 3: PRELIMS SPRINT -->
+    <section id="tab-prelims" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Prelims Sprint</h2>
+          <p class="muted">Capped at 5 high-yield statement and concept questions per week.</p>
+        </div>
+        <div class="quiz-actions">
+          <span class="progress-chip" id="quiz-score">Score: 0 / 0</span>
+          <button id="reset-quiz-btn" class="btn btn-outline btn-sm" type="button">Reset Week Quiz</button>
+        </div>
+      </div>
+      <div id="prelims-list" class="card-stack"></div>
+
+      <div class="rapid-fire-card" id="rapid-fire-box">
+        <h3>Prelims Rapid-Fire Pointers</h3>
+        <ul id="rapid-fire-list"></ul>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARCHIVE & CLUSTERS -->
+    <section id="tab-archive" class="tab-panel">
+      <div class="filter-bar">
+        <input id="archive-search" class="input" type="search" placeholder="Search topics, keywords, or questions…" />
+        <select id="filter-cluster" class="select">
+          <option value="">All Clusters</option>
+        </select>
+        <select id="filter-gs" class="select">
+          <option value="">All GS Papers</option>
+          <option value="GS1">GS1</option>
+          <option value="GS2">GS2</option>
+          <option value="GS3">GS3</option>
+          <option value="GS4">GS4</option>
+        </select>
+        <select id="filter-domain" class="select">
+          <option value="">All Domains</option>
+          <option value="PIB">PIB</option>
+          <option value="RBI">RBI</option>
+          <option value="ISRO">ISRO</option>
+          <option value="DRDO">DRDO</option>
+          <option value="AGRI">AGRI</option>
+          <option value="AI">AI</option>
+          <option value="Budget/Survey">Budget/Survey</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+      <p class="muted archive-summary" id="archive-summary"></p>
+      <div id="archive-results" class="card-stack"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="muted">Git-backed UPSC Archive · Progress stored locally in your browser</span>
+      <div class="footer-actions">
+        <button id="export-progress-btn" class="btn btn-outline btn-sm" type="button">Export Progress</button>
+        <label class="btn btn-outline btn-sm file-label">
+          Import Progress
+          <input id="import-progress-input" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
