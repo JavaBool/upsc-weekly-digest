@@ -54,7 +54,7 @@ function showError(msg) {
 function applyTheme() {
   const theme = appState.user.theme;
   document.documentElement.setAttribute("data-theme", theme);
-  document.getElementById("theme-toggle").textContent = theme === "dark" ? "☀️" : "🌙";
+  document.getElementById("theme-toggle").textContent = theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
 }
 
 async function fetchJson(path) {
@@ -111,7 +111,7 @@ function populateWeekSelector() {
   select.innerHTML = appState.index
     .map((w) => {
       const readMark = appState.user.readWeeks[w.archive_id] ? " ✓" : "";
-      return `<option value="${escapeHtml(w.archive_id)}">${escapeHtml(w.archive_id)} (${w.topic_count || 0} topics)${readMark}</option>`;
+      return `<option value="${escapeHtml(w.archive_id)}">${escapeHtml(w.archive_id)}${readMark}</option>`;
     })
     .join("");
 }
@@ -147,11 +147,14 @@ async function loadWeek(weekId) {
 
 function renderHeaderMeta(data) {
   const dateObj = data.generated_at ? new Date(data.generated_at) : null;
-  const dateStr = dateObj && !isNaN(dateObj) ? dateObj.toLocaleDateString(undefined, { dateStyle: "medium" }) : "";
+  const dateStr =
+    dateObj && !isNaN(dateObj)
+      ? dateObj.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+      : "";
   const stats = data.stats || {};
 
   document.getElementById("week-meta").textContent =
-    `${data.archive_id} · ${dateStr} · ${stats.topic_count ?? 0} topics · ${data.model || "Gemini"}`;
+    `${data.archive_id} · ${dateStr}\n${stats.topic_count ?? 0} topics · ${data.model || "Gemini"}`;
   document.getElementById("mains-pill").textContent = (data.mains_questions || []).length;
   document.getElementById("prelims-pill").textContent = (data.prelims_mcqs || []).length;
 
@@ -161,7 +164,7 @@ function renderHeaderMeta(data) {
 function updateReadButton() {
   const btn = document.getElementById("mark-read-btn");
   const isRead = Boolean(appState.user.readWeeks[appState.currentWeekId]);
-  btn.textContent = isRead ? "✓ Week Read" : "Mark Read";
+  btn.textContent = isRead ? "✓ Week Marked Read" : "Mark Week Read";
   btn.classList.toggle("btn-active", isRead);
 }
 
@@ -175,13 +178,11 @@ function renderReader(markdownText) {
   const cleanHtml = window.DOMPurify ? DOMPurify.sanitize(rawHtml) : rawHtml;
   container.innerHTML = cleanHtml;
 
-  // Make external links open in a new tab
   container.querySelectorAll("a[href^='http']").forEach((a) => {
     a.setAttribute("target", "_blank");
     a.setAttribute("rel", "noopener noreferrer");
   });
 
-  // Build clickable TOC from H2 headings
   const headings = Array.from(container.querySelectorAll("h2"));
   tocList.innerHTML = headings
     .map((h, i) => {
@@ -233,20 +234,20 @@ function buildMainsCard(q, isPriority) {
     <article class="card ${isPriority ? "card-priority" : ""}">
       <div class="meta-row">
         <div class="tags">
-          <span class="tag ${isPriority ? "tag-gold" : ""}">Rank #${escapeHtml(q.rank ?? "-")}</span>
-          <span class="tag tag-accent">${escapeHtml(q.paper || "GS")}</span>
-          <span class="tag">${escapeHtml(q.word_limit || 250)} words</span>
+          <span class="tag ${isPriority ? "tag-priority" : ""}">Rank #${escapeHtml(q.rank ?? "-")}</span>
+          <span class="tag tag-paper">${escapeHtml(q.paper || "GS")}</span>
+          <span class="tag">${escapeHtml(q.word_limit || 250)} Words</span>
           ${ctx.priority_domain ? `<span class="tag">${escapeHtml(ctx.priority_domain)}</span>` : ""}
           ${ctx.cluster ? `<span class="tag">${escapeHtml(ctx.cluster)}</span>` : ""}
         </div>
-        <button class="btn btn-sm practice-toggle-btn ${practiced ? "btn-active" : "btn-outline"}" data-qid="${escapeHtml(q.id)}" type="button">
-          ${practiced ? "✓ Practiced" : "Mark Practiced"}
+        <button class="btn btn-sm practice-toggle-btn ${practiced ? "btn-active" : ""}" data-qid="${escapeHtml(q.id)}" type="button">
+          ${practiced ? "Practiced" : "Mark Practiced"}
         </button>
       </div>
       <p class="question-text">${escapeHtml(q.question)}</p>
-      ${q.ranking_reason ? `<p class="reason-note"><strong>Why ranked here:</strong> ${escapeHtml(q.ranking_reason)}</p>` : ""}
+      ${q.ranking_reason ? `<p class="reason-note"><strong>Examiner Note:</strong> ${escapeHtml(q.ranking_reason)}</p>` : ""}
       <details class="outline-box">
-        <summary>View Model Answer Outline (${escapeHtml(q.angle || q.directive || "Structure")})</summary>
+        <summary>Model Answer Outline — ${escapeHtml(q.angle || q.directive || "Structure")}</summary>
         <div class="outline-content">
           <p><strong>Introduction:</strong> ${escapeHtml(outline.intro || "")}</p>
           <p><strong>Body Dimensions:</strong></p>
@@ -260,10 +261,110 @@ function buildMainsCard(q, isPriority) {
 
 function updateMainsProgress(questions) {
   const done = questions.filter((q) => appState.user.practicedMains[q.id]).length;
-  document.getElementById("mains-progress").textContent = `${done} / ${questions.length} practiced`;
+  document.getElementById("mains-progress").textContent = `${done} / ${questions.length} PRACTICED`;
 }
 
 // --- Tab 3: Prelims Sprint ---
+
+function splitClosingPrompt(text) {
+  const closingRe =
+    /(?:^|\s)((?:How many of the|Which of the|Which one of the following|Select the correct answer)[\s\S]*)$/i;
+  const match = text.match(closingRe);
+  if (!match) return { body: text.trim(), closing: "" };
+  return {
+    body: text.slice(0, match.index).trim(),
+    closing: match[1].trim(),
+  };
+}
+
+function parseLabeledStatements(text) {
+  const markerRe =
+    /(?:^|[\s:])((?:Statement[-\s]*(?:I{1,3}|[1-3])|Assertion\s*\(A\)|Reason\s*\(R\))\s*:)\s*/gi;
+  const matches = Array.from(text.matchAll(markerRe));
+  if (matches.length < 2) return null;
+
+  const leadIn = text.slice(0, matches[0].index).trim();
+  const items = matches.map((m, idx) => {
+    const start = m.index + m[0].length;
+    const end = idx + 1 < matches.length ? matches[idx + 1].index : text.length;
+    return { label: m[1].trim(), text: text.slice(start, end).trim() };
+  });
+
+  const { body, closing } = splitClosingPrompt(items[items.length - 1].text);
+  items[items.length - 1].text = body;
+  return { leadIn, items, closing };
+}
+
+function parseNumberedStatements(text, allowLooseBoundary) {
+  const firstMatch = text.match(/(?:^|([.!?;:\n]))\s*1\.\s+/);
+  if (!firstMatch) return null;
+
+  const leadEnd = firstMatch.index + (firstMatch[1] ? firstMatch[1].length : 0);
+  const leadIn = text.slice(0, leadEnd).trim();
+  let cursor = firstMatch.index + firstMatch[0].length;
+
+  const items = [];
+  let expectedNum = 2;
+
+  while (true) {
+    const rest = text.slice(cursor);
+    const strictRe = new RegExp(`(?:^|([.!?;:\\n]))\\s*${expectedNum}\\.\\s+`);
+    let m = rest.match(strictRe);
+    let itemEnd;
+
+    if (m) {
+      itemEnd = m.index + (m[1] ? m[1].length : 0);
+    } else if (allowLooseBoundary) {
+      const looseRe = new RegExp(`\\s+${expectedNum}\\.\\s+`);
+      m = rest.match(looseRe);
+      if (m) itemEnd = m.index;
+    }
+
+    if (!m) {
+      items.push({ label: `${expectedNum - 1}.`, text: rest.trim() });
+      break;
+    }
+
+    items.push({ label: `${expectedNum - 1}.`, text: rest.slice(0, itemEnd).trim() });
+    cursor += m.index + m[0].length;
+    expectedNum++;
+  }
+
+  if (items.length < 2) return null;
+
+  const { body, closing } = splitClosingPrompt(items[items.length - 1].text);
+  items[items.length - 1].text = body;
+  return { leadIn, items, closing };
+}
+
+function formatPrelimsQuestion(rawText, questionType) {
+  const text = String(rawText || "").trim();
+  const isPairType =
+    String(questionType || "").toLowerCase().includes("pair") || /\bpairs\b/i.test(text);
+
+  const parsed = parseLabeledStatements(text) || parseNumberedStatements(text, isPairType);
+  if (!parsed) {
+    return `<p class="question-text">${escapeHtml(text)}</p>`;
+  }
+
+  const itemsHtml = parsed.items
+    .map(
+      (item) => `
+        <li>
+          <span class="stmt-num">${escapeHtml(item.label)}</span>
+          <span class="stmt-text">${escapeHtml(item.text)}</span>
+        </li>`
+    )
+    .join("");
+
+  return `
+    <div class="mcq-stem">
+      ${parsed.leadIn ? `<p class="mcq-lead">${escapeHtml(parsed.leadIn)}</p>` : ""}
+      <ol class="mcq-statements">${itemsHtml}</ol>
+      ${parsed.closing ? `<p class="mcq-closing">${escapeHtml(parsed.closing)}</p>` : ""}
+    </div>
+  `;
+}
 
 function renderPrelims(data) {
   const mcqs = data.prelims_mcqs || [];
@@ -295,7 +396,7 @@ function renderPrelims(data) {
 function buildMcqCard(mcq, idx) {
   const selected = appState.user.mcqAnswers[mcq.id];
   const answered = selected !== undefined;
-  const labels = ["A", "B", "C", "D"];
+  const labels = ["a", "b", "c", "d"];
 
   const optionsHtml = (mcq.options || [])
     .map((opt, optIdx) => {
@@ -306,27 +407,28 @@ function buildMcqCard(mcq, idx) {
       }
       return `
         <button class="${cls}" data-qid="${escapeHtml(mcq.id)}" data-opt-idx="${optIdx}" ${answered ? "disabled" : ""} type="button">
-          <strong>(${labels[optIdx] || optIdx + 1})</strong> ${escapeHtml(opt)}
+          <span class="option-label">(${labels[optIdx] || optIdx + 1})</span>
+          <span>${escapeHtml(opt)}</span>
         </button>
       `;
     })
     .join("");
 
   const explanationHtml = answered
-    ? `<div class="explanation-box"><strong>${selected === mcq.answer_index ? "Correct!" : "Incorrect."}</strong> ${escapeHtml(mcq.explanation)}</div>`
+    ? `<div class="explanation-box"><strong>${selected === mcq.answer_index ? "Correct." : "Incorrect."}</strong> ${escapeHtml(mcq.explanation)}</div>`
     : "";
 
   return `
     <article class="card">
       <div class="meta-row">
         <div class="tags">
-          <span class="tag tag-accent">Q${idx + 1}</span>
+          <span class="tag tag-paper">Q.${idx + 1}</span>
           <span class="tag">${escapeHtml(mcq.subject || "General")}</span>
           <span class="tag">${escapeHtml(mcq.question_type || "MCQ")}</span>
         </div>
-        <span class="muted" style="font-size:0.78rem">${escapeHtml(mcq.id)}</span>
+        <span class="qid-code">${escapeHtml(mcq.id)}</span>
       </div>
-      <p class="question-text">${escapeHtml(mcq.question)}</p>
+      ${formatPrelimsQuestion(mcq.question, mcq.question_type)}
       <div class="options-list">${optionsHtml}</div>
       ${explanationHtml}
     </article>
@@ -343,7 +445,7 @@ function updateQuizScore(mcqs) {
       if (ans === q.answer_index) correct++;
     }
   }
-  document.getElementById("quiz-score").textContent = `Score: ${correct} / ${mcqs.length} (${attempted} attempted)`;
+  document.getElementById("quiz-score").textContent = `SCORE: ${correct} / ${mcqs.length} (${attempted} ATTEMPTED)`;
 }
 
 // --- Tab 4: Archive & Clusters ---
@@ -393,7 +495,7 @@ async function renderArchive() {
   }
 
   document.getElementById("archive-summary").textContent =
-    `Showing ${matchedTopics.length} topic(s) across ${weeks.length} archived week(s).`;
+    `SHOWING ${matchedTopics.length} TOPIC(S) ACROSS ${weeks.length} ARCHIVED EDITION(S)`;
 
   const container = document.getElementById("archive-results");
   if (!matchedTopics.length) {
@@ -406,10 +508,10 @@ async function renderArchive() {
       const mainsHtml = linkedMains
         .map(
           (m) => `
-            <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); font-size:0.9rem;">
-              <span class="tag ${m.rank <= 2 ? "tag-gold" : ""}">Rank #${escapeHtml(m.rank ?? "-")}</span>
-              <span class="tag tag-accent">${escapeHtml(m.paper)}</span>
-              <span style="margin-left:6px;">${escapeHtml(m.question)}</span>
+            <div class="archive-mains-item">
+              <span class="tag ${m.rank <= 2 ? "tag-priority" : ""}">Rank #${escapeHtml(m.rank ?? "-")}</span>
+              <span class="tag tag-paper">${escapeHtml(m.paper)}</span>
+              <span>${escapeHtml(m.question)}</span>
             </div>`
         )
         .join("");
@@ -418,15 +520,15 @@ async function renderArchive() {
         <article class="card">
           <div class="meta-row">
             <div class="tags">
-              <span class="tag tag-accent">${escapeHtml(weekId)}</span>
+              <span class="tag tag-paper">${escapeHtml(weekId)}</span>
               <span class="tag">${escapeHtml(topic.cluster || "Unclustered")}</span>
               <span class="tag">${escapeHtml(topic.priority_domain || "General")}</span>
               ${(topic.gs_papers || []).map((g) => `<span class="tag">${escapeHtml(g)}</span>`).join("")}
             </div>
-            <button class="btn btn-outline btn-sm jump-week-btn" data-week="${escapeHtml(weekId)}" type="button">Open Week →</button>
+            <button class="btn btn-sm jump-week-btn" data-week="${escapeHtml(weekId)}" type="button">Open Edition</button>
           </div>
-          <h3 style="margin:6px 0 4px;">${escapeHtml(topic.title)}</h3>
-          <p class="muted" style="font-size:0.86rem;">Keywords: ${escapeHtml((topic.keywords || []).join(", "))}</p>
+          <h3 class="archive-topic-title">${escapeHtml(topic.title)}</h3>
+          <p class="archive-keywords">Keywords: ${escapeHtml((topic.keywords || []).join(", "))}</p>
           ${mainsHtml}
         </article>
       `;
@@ -490,6 +592,14 @@ function bindStaticEvents() {
     }
     saveUserState();
     renderPrelims(appState.currentData);
+  });
+
+  // Close Menu popover when clicking outside
+  document.addEventListener("click", (e) => {
+    const menu = document.getElementById("options-menu");
+    if (menu && menu.open && !menu.contains(e.target)) {
+      menu.open = false;
+    }
   });
 
   ["archive-search", "filter-cluster", "filter-gs", "filter-domain"].forEach((id) => {
