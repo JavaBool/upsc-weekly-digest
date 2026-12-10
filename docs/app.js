@@ -57,6 +57,16 @@ function applyTheme() {
   document.getElementById("theme-toggle").textContent = theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
 }
 
+function getEditionPaths(editionId) {
+  const meta = appState.index.find((w) => w.archive_id === editionId);
+  const folder = meta && meta.kind === "special" ? "data/special" : "data/weeks";
+  return {
+    jsonPath: `${folder}/${editionId}.json`,
+    mdPath: `${folder}/${editionId}.md`,
+    meta,
+  };
+}
+
 async function fetchJson(path) {
   const res = await fetch(path, { cache: "no-cache" });
   if (!res.ok) throw new Error(`HTTP ${res.status} loading ${path}`);
@@ -108,12 +118,21 @@ async function init() {
 
 function populateWeekSelector() {
   const select = document.getElementById("week-select");
-  select.innerHTML = appState.index
-    .map((w) => {
-      const readMark = appState.user.readWeeks[w.archive_id] ? " ✓" : "";
-      return `<option value="${escapeHtml(w.archive_id)}">${escapeHtml(w.archive_id)}${readMark}</option>`;
-    })
-    .join("");
+  const specials = appState.index.filter((w) => w.kind === "special");
+  const weeklies = appState.index.filter((w) => w.kind !== "special");
+
+  const buildOption = (w) => {
+    const readMark = appState.user.readWeeks[w.archive_id] ? " ✓" : "";
+    return `<option value="${escapeHtml(w.archive_id)}">${escapeHtml(w.archive_id)}${readMark}</option>`;
+  };
+
+  if (specials.length > 0 && weeklies.length > 0) {
+    select.innerHTML =
+      `<optgroup label="Special Editions">${specials.map(buildOption).join("")}</optgroup>` +
+      `<optgroup label="Weekly Digests">${weeklies.map(buildOption).join("")}</optgroup>`;
+  } else {
+    select.innerHTML = appState.index.map(buildOption).join("");
+  }
 }
 
 function populateClusterDropdown() {
@@ -130,9 +149,10 @@ async function loadWeek(weekId) {
   history.replaceState(null, "", `#${weekId}`);
 
   try {
+    const { jsonPath, mdPath } = getEditionPaths(weekId);
     const [weekJson, weekMd] = await Promise.all([
-      fetchJson(`data/weeks/${weekId}.json`),
-      fetchText(`data/weeks/${weekId}.md`),
+      fetchJson(jsonPath),
+      fetchText(mdPath),
     ]);
 
     appState.currentData = weekJson;
@@ -141,7 +161,7 @@ async function loadWeek(weekId) {
     renderMains(weekJson);
     renderPrelims(weekJson);
   } catch (err) {
-    showError(`Failed to load week ${weekId}: ${err.message}`);
+    showError(`Failed to load edition ${weekId}: ${err.message}`);
   }
 }
 
@@ -152,9 +172,10 @@ function renderHeaderMeta(data) {
       ? dateObj.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
       : "";
   const stats = data.stats || {};
+  const prefix = data.kind === "special" ? "SPECIAL EDITION · " : "";
 
   document.getElementById("week-meta").textContent =
-    `${data.archive_id} · ${dateStr}\n${stats.topic_count ?? 0} topics · ${data.model || "Gemini"}`;
+    `${prefix}${data.archive_id} · ${dateStr}\n${stats.topic_count ?? 0} topics · ${data.model || "Gemini"}`;
   document.getElementById("mains-pill").textContent = (data.mains_questions || []).length;
   document.getElementById("prelims-pill").textContent = (data.prelims_mcqs || []).length;
 
@@ -164,7 +185,7 @@ function renderHeaderMeta(data) {
 function updateReadButton() {
   const btn = document.getElementById("mark-read-btn");
   const isRead = Boolean(appState.user.readWeeks[appState.currentWeekId]);
-  btn.textContent = isRead ? "✓ Week Marked Read" : "Mark Week Read";
+  btn.textContent = isRead ? "✓ Edition Marked Read" : "Mark Edition Read";
   btn.classList.toggle("btn-active", isRead);
 }
 
@@ -206,11 +227,11 @@ function renderMains(data) {
 
   topContainer.innerHTML = topTwo.length
     ? topTwo.map((q) => buildMainsCard(q, true)).join("")
-    : `<p class="muted">No Mains questions generated this week.</p>`;
+    : `<p class="muted">No Mains questions generated for this edition.</p>`;
 
   restContainer.innerHTML = rest.length
     ? rest.map((q) => buildMainsCard(q, false)).join("")
-    : `<p class="muted">No additional lower-tier Mains questions this week.</p>`;
+    : `<p class="muted">No additional lower-tier Mains questions for this edition.</p>`;
 
   updateMainsProgress(questions);
 
@@ -372,7 +393,7 @@ function renderPrelims(data) {
 
   listEl.innerHTML = mcqs.length
     ? mcqs.map((q, idx) => buildMcqCard(q, idx)).join("")
-    : `<p class="muted">No Prelims MCQs generated for this week.</p>`;
+    : `<p class="muted">No Prelims MCQs generated for this edition.</p>`;
 
   listEl.querySelectorAll(".option-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -452,10 +473,10 @@ function updateQuizScore(mcqs) {
 
 async function ensureAllWeeksLoaded() {
   if (appState.allWeeksCache) return appState.allWeeksCache;
-  document.getElementById("archive-summary").textContent = "Loading all archived weeks…";
+  document.getElementById("archive-summary").textContent = "Loading all archived editions…";
 
   const results = await Promise.all(
-    appState.index.map((w) => fetchJson(`data/weeks/${w.archive_id}.json`).catch(() => null))
+    appState.index.map((w) => fetchJson(getEditionPaths(w.archive_id).jsonPath).catch(() => null))
   );
   appState.allWeeksCache = results.filter(Boolean);
   return appState.allWeeksCache;
@@ -490,7 +511,7 @@ async function renderArchive() {
         (m) => (m.generation_context && m.generation_context.topic_id === topic.topic_id) || m.source_topic_id === topic.topic_id
       );
 
-      matchedTopics.push({ weekId: week.archive_id, topic, linkedMains });
+      matchedTopics.push({ weekId: week.archive_id, isSpecial: week.kind === "special", topic, linkedMains });
     }
   }
 
@@ -504,7 +525,7 @@ async function renderArchive() {
   }
 
   container.innerHTML = matchedTopics
-    .map(({ weekId, topic, linkedMains }) => {
+    .map(({ weekId, isSpecial, topic, linkedMains }) => {
       const mainsHtml = linkedMains
         .map(
           (m) => `
@@ -521,6 +542,7 @@ async function renderArchive() {
           <div class="meta-row">
             <div class="tags">
               <span class="tag tag-paper">${escapeHtml(weekId)}</span>
+              ${isSpecial ? `<span class="tag tag-priority">Special</span>` : ""}
               <span class="tag">${escapeHtml(topic.cluster || "Unclustered")}</span>
               <span class="tag">${escapeHtml(topic.priority_domain || "General")}</span>
               ${(topic.gs_papers || []).map((g) => `<span class="tag">${escapeHtml(g)}</span>`).join("")}
@@ -594,7 +616,6 @@ function bindStaticEvents() {
     renderPrelims(appState.currentData);
   });
 
-  // Close Menu popover when clicking outside
   document.addEventListener("click", (e) => {
     const menu = document.getElementById("options-menu");
     if (menu && menu.open && !menu.contains(e.target)) {
