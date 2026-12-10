@@ -1,0 +1,316 @@
+{
+  "archive_id": "2026-BUDGET",
+  "kind": "special",
+  "mode": "budget",
+  "edition_title": "Budget Analysis for 2026",
+  "generated_at": "2026-12-10T12:16:57.750966+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "source_inputs": [
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202621776101.pdf",
+    "https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf"
+  ],
+  "stats": {
+    "topic_count": 4,
+    "mains_count": 4,
+    "prelims_count": 3
+  },
+  "topics": [
+    {
+      "topic_id": "2026-BUDGET-T1",
+      "title": "Union Budget 2026-27: Fiscal Consolidation, Deficit Targets and Public Capex",
+      "cluster": "Union Budget & Fiscal Policy",
+      "priority_domain": "Budget/Survey",
+      "gs_papers": [
+        "GS3"
+      ],
+      "keywords": [
+        "Union Budget 2026-27",
+        "Fiscal Consolidation",
+        "Fiscal Deficit",
+        "Public Capex",
+        "Debt-to-GDP Ratio",
+        "Biopharma SHAKTI",
+        "SME Growth Fund"
+      ],
+      "mains_depth_rationale": "The topic merits 1 distinct Mains question covering the dual objectives of fiscal consolidation targets and scaling public capital expenditure in the Union Budget 2026-27.",
+      "sources": [
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202621776101.pdf",
+        "https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf"
+      ]
+    },
+    {
+      "topic_id": "2026-BUDGET-T2",
+      "title": "Direct and Indirect Tax Reforms in Union Budget 2026-27",
+      "cluster": "Union Budget & Fiscal Policy",
+      "priority_domain": "Budget/Survey",
+      "gs_papers": [
+        "GS3"
+      ],
+      "keywords": [
+        "Union Budget 2026-27",
+        "Direct Tax Reforms",
+        "Indirect Tax",
+        "Securities Transaction Tax",
+        "Minimum Alternate Tax",
+        "Tax Holidays",
+        "Fiscal Consolidation"
+      ],
+      "mains_depth_rationale": "This topic merits 1 comprehensive Mains question as it touches upon crucial dimensions of fiscal policy, tax rationalization, capital market taxation (STT hikes, share buybacks), and strategic sector incentives in the Union Budget 2026-27.",
+      "sources": [
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202621776101.pdf",
+        "https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf"
+      ]
+    },
+    {
+      "topic_id": "2026-BUDGET-T3",
+      "title": "Budget Analysis 2026-27: Industrial Promotion, MSME Growth and Sectoral Schemes",
+      "cluster": "Union Budget & Fiscal Policy",
+      "priority_domain": "Budget/Survey",
+      "gs_papers": [
+        "GS3"
+      ],
+      "keywords": [
+        "Union Budget 2026-27",
+        "SME Growth Fund",
+        "Biopharma SHAKTI",
+        "Textile Integrated Programme",
+        "Legacy Industrial Clusters",
+        "Public Capex",
+        "Fiscal Deficit"
+      ],
+      "mains_depth_rationale": "This topic merits 1 distinct Mains question because it centralizes critical fiscal interventions (SME Growth Fund, Biopharma SHAKTI, and industrial cluster revivals) that directly impact India's manufacturing competitiveness, MSME ecosystem, and employment generation under GS Paper III.",
+      "sources": [
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202621776101.pdf",
+        "https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf"
+      ]
+    },
+    {
+      "topic_id": "2026-BUDGET-T4",
+      "title": "Infrastructure Expansion and Urban Development via City Economic Regions: Union Budget 2026-27",
+      "cluster": "Infrastructure, Logistics & Urbanization",
+      "priority_domain": "Budget/Survey",
+      "gs_papers": [
+        "GS3"
+      ],
+      "keywords": [
+        "Union Budget 2026-27",
+        "City Economic Regions",
+        "High-Speed Rail Corridors",
+        "Dedicated Freight Corridors",
+        "Public Capex",
+        "Urban Agglomerations",
+        "Infrastructure Risk Guarantee Fund"
+      ],
+      "mains_depth_rationale": "Merits 1 distinct Mains question because the integration of City Economic Regions with high-speed rail corridors and freight logistics represents a novel structural shift in India's urban-industrial policy that requires critical evaluation.",
+      "sources": [
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202621776101.pdf",
+        "https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf"
+      ]
+    }
+  ],
+  "mains_questions": [
+    {
+      "id": "2026-BUDGET-T1-M1",
+      "generation_context": {
+        "week_id": "2026-BUDGET",
+        "topic_id": "2026-BUDGET-T1",
+        "cluster": "Union Budget & Fiscal Policy",
+        "priority_domain": "Budget/Survey"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Examine",
+      "angle": "Balancing fiscal prudence through lower deficit targets with growth-inducing public capital expenditure.",
+      "question": "Examine how the Union Budget 2026-27 balances the imperative of fiscal consolidation with the scaling up of public capital expenditure to sustain India's medium-term economic momentum.",
+      "outline": {
+        "intro": "Define the macro-fiscal context of Budget 2026-27, highlighting the targeted fiscal deficit of 4.3% of GDP and public capex scaling to \u20b912.2 lakh crore.",
+        "body_dimensions": [
+          "Fiscal Consolidation Path: Reduction of debt-to-GDP ratio to 55.6% and adherence to deficit glide paths to manage interest liabilities.",
+          "Growth Catalyst through Public Capex: Expansion of capital outlay to crowd-in private investment, infrastructure push via high-speed rail and dedicated freight corridors.",
+          "Revenue Realization and Tax Reforms: Introduction of simplified tax codes, rationalization, and non-debt receipt generation supporting fiscal space."
+        ],
+        "way_forward": "Sustaining growth hinges on effective project execution, boosting private sector participation, and ensuring asset monetization to keep fiscal metrics robust."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 1,
+      "priority_tier": "Must Write (Top 2)",
+      "ranking_reason": "Covers the core macroeconomic theme of fiscal consolidation (4.3% deficit target) and public capex scaling, highly probable for GS3."
+    },
+    {
+      "id": "2026-BUDGET-T3-M1",
+      "generation_context": {
+        "week_id": "2026-BUDGET",
+        "topic_id": "2026-BUDGET-T3",
+        "cluster": "Union Budget & Fiscal Policy",
+        "priority_domain": "Budget/Survey"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Examine",
+      "angle": "Evaluate how targeted financial instruments and structural reforms in Union Budget 2026-27 aim to transform MSMEs and traditional manufacturing sectors into global champions.",
+      "question": "Examine how targeted financial instruments and structural reforms in Union Budget 2026-27 aim to transform MSMEs and traditional manufacturing sectors into global champions.",
+      "outline": {
+        "intro": "Introduce Union Budget 2026-27's core focus on accelerating economic growth through strategic industrial interventions, supply chain resilience, and capacity building for MSMEs and traditional sectors.",
+        "body_dimensions": [
+          "Role of the \u20b910,000 crore SME Growth Fund and Self-Reliant India Fund top-up in easing liquidity and scaling 'Champion MSMEs'.",
+          "Revival of 200 legacy industrial clusters and the 5-part integrated program for the labor-intensive textile sector.",
+          "Strategic push in frontier sectors via Biopharma SHAKTI (\u20b910,000 crore outlay) and electronics component manufacturing.",
+          "Significance of scaling public capex to \u20b912.2 lakh crore to crowd-in private investment and build supporting logistics."
+        ],
+        "way_forward": "Conclude by emphasizing the need for seamless execution, robust digital single-window clearances, and skill alignment to ensure these budgetary provisions translate into durable employment and globally competitive domestic industries."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 2,
+      "priority_tier": "Must Write (Top 2)",
+      "ranking_reason": "Focuses on MSMEs, industrial clusters, and Biopharma SHAKTI which are prime candidates for manufacturing-related GS3 questions."
+    },
+    {
+      "id": "2026-BUDGET-T2-M1",
+      "generation_context": {
+        "week_id": "2026-BUDGET",
+        "topic_id": "2026-BUDGET-T2",
+        "cluster": "Union Budget & Fiscal Policy",
+        "priority_domain": "Budget/Survey"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Examine",
+      "angle": "Tax policy changes, capital market impacts, and strategic sector incentives in Union Budget 2026-27.",
+      "question": "Examine the major direct and indirect tax reforms introduced in the Union Budget 2026-27. How do these measures balance revenue augmentation with incentives for strategic sectors and capital market stability?",
+      "outline": {
+        "intro": "Briefly introduce the Union Budget 2026-27 context, emphasizing the fiscal consolidation path (fiscal deficit at 4.3% of GDP) and the overarching goal of simplifying tax architecture via the New Income Tax Act, 2025.",
+        "body_dimensions": [
+          "Direct Tax Adjustments: Reduction of MAT to 14% (with phase-out of credit accumulation), tax holidays for foreign cloud service providers till 2047, and rationalization of prosecution provisions.",
+          "Capital Market Taxation: Increases in Securities Transaction Tax (STT) on futures and options, and taxation of share buybacks as capital gains to plug leakages.",
+          "Indirect Tax & Custom Reforms: Basic Customs Duty exemptions for critical minerals and lithium-ion cell capital goods to boost domestic manufacturing.",
+          "Impact Analysis: Encouraging foreign investment and domestic sunrise sectors while increasing tax compliance burdens and transaction costs in derivatives."
+        ],
+        "way_forward": "Conclude by noting that continuous tax rationalization, coupled with administrative simplification and predictability, is vital to achieving a non-adversarial tax regime and sustainable growth."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 3,
+      "priority_tier": "Good Practice",
+      "ranking_reason": "Direct and indirect tax reforms, capital market taxation, and MAT rate changes offer good structural dimensions for revenue and fiscal analysis."
+    },
+    {
+      "id": "2026-BUDGET-T4-M1",
+      "generation_context": {
+        "week_id": "2026-BUDGET",
+        "topic_id": "2026-BUDGET-T4",
+        "cluster": "Infrastructure, Logistics & Urbanization",
+        "priority_domain": "Budget/Survey"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Examine",
+      "angle": "Urban-Economic Planning and Infrastructure",
+      "question": "Examine how the mapping of City Economic Regions (CERs) and the development of High-Speed Rail corridors under Union Budget 2026-27 can transform India's urban agglomerations into competitive global manufacturing and logistics hubs.",
+      "outline": {
+        "intro": "Define City Economic Regions (CERs) and high-speed rail corridors as introduced in Budget 2026-27, highlighting the shift toward agglomeration-driven economic growth.",
+        "body_dimensions": [
+          "Role of CERs in decentralized regional planning through challenge-mode financing and reform-linked incentives.",
+          "Impact of High-Speed Rail ('growth connectors') on reducing transit times, integrating regional labor markets, and promoting sustainable passenger mobility.",
+          "Synergy with freight corridors (Dankuni-Surat) and multimodal logistics to lower logistics costs.",
+          "Challenges including land acquisition, cooperative federalism in municipal financing, and execution delays."
+        ],
+        "way_forward": "Emphasize robust institutional frameworks, private sector risk-sharing via the Infrastructure Risk Guarantee Fund, and capacity building for urban local bodies to ensure sustainable regional growth."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 4,
+      "priority_tier": "Read Outline Only",
+      "ranking_reason": "Deals with urban economic regions and high-speed rail corridors, important for infrastructure but slightly more niche compared to macro fiscal topics."
+    }
+  ],
+  "prelims_mcqs": [
+    {
+      "id": "2026-BUDGET-PRE-01",
+      "source_topic_id": "2026-BUDGET-T1",
+      "subject": "Economy",
+      "question_type": "Multi-Statement",
+      "question": "Consider the following statements regarding the Union Budget 2026-27:\n1. The fiscal deficit for BE 2026-27 is targeted at 4.3% of the GDP.\n2. The public capital expenditure allocation for FY 2026-27 stands at \u202212.2 lakh crore.\n3. The central government aims to reduce its outstanding liabilities to around 50% of GDP by March 2031.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer_index": 2,
+      "explanation": "All three statements regarding fiscal deficit targets, public capex outlay, and debt-to-GDP reduction timelines in Union Budget 2026-27 are correct.",
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      }
+    },
+    {
+      "id": "2026-BUDGET-PRE-02",
+      "source_topic_id": "2026-BUDGET-T2",
+      "subject": "Economy",
+      "question_type": "Multi-Statement",
+      "question": "With reference to the tax reforms in Union Budget 2026-27, consider the following statements:\n1. The Minimum Alternate Tax (MAT) rate has been reduced from 15% to 14% with no credit accumulation from April 1, 2026.\n2. The Securities Transaction Tax (STT) on futures has been raised from 0.02% to 0.05%.\n3. Foreign cloud service providers have been granted a permanent tax exemption without any time limits.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer_index": 1,
+      "explanation": "Statements 1 and 2 are correct. Statement 3 is incorrect because foreign cloud service providers are granted a tax holiday until 2047, not a permanent one without limits.",
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      }
+    },
+    {
+      "id": "2026-BUDGET-PRE-03",
+      "source_topic_id": "2026-BUDGET-T3",
+      "subject": "Economy",
+      "question_type": "Multi-Statement",
+      "question": "Consider the following sectoral initiatives proposed in the Union Budget 2026-27:\n1. Biopharma SHAKTI scheme has been launched with an outlay of \u202210,000 crore to build domestic biomanufacturing ecosystems.\n2. A dedicated SME Growth Fund with an allocation of \u202210,000 crore is proposed to create future MSME champions.\n3. City Economic Regions (CERs) receive an allocation of \u20225,000 crore each over 5 years under a challenge mode.\nHow many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer_index": 2,
+      "explanation": "All three statements regarding Biopharma SHAKTI, the SME Growth Fund, and City Economic Regions funding allocations are accurate.",
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      }
+    }
+  ],
+  "prelims_rapid_fire": [
+    "The fiscal deficit for BE 2026-27 is targeted at 4.3% of GDP.",
+    "The central government aims to reduce its outstanding liabilities to around 50% of GDP by March 2031.",
+    "Public capital expenditure allocation for FY 2026-27 is \u202212.2 lakh crore.",
+    "Biopharma SHAKTI scheme has been launched with an outlay of \u202210,000 crore to build domestic biomanufacturing ecosystems.",
+    "Securities Transaction Tax (STT) on futures has been increased from 0.02% to 0.05%.",
+    "The New Income Tax Act, 2025 comes into effect from April 2026.",
+    "Foreign cloud service providers are granted a tax holiday until 2047.",
+    "MAT rate has been reduced from 15% to 14% with no credit accumulation from April 1, 2026.",
+    "A dedicated SME Growth Fund with an allocation of \u202210,000 crore is proposed to create future MSME champions.",
+    "City Economic Regions (CERs) receive an allocation of \u20225,000 crore each over 5 years under a challenge mode.",
+    "Seven High-Speed Rail corridors are planned as growth connectors, including Delhi-Varanasi and Mumbai-Pune.",
+    "An Infrastructure Risk Guarantee Fund is proposed to strengthen the confidence of private developers."
+  ]
+}
