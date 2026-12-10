@@ -341,7 +341,12 @@ def run(offline_rss: bool = False, quick_test: bool = False, force: bool = False
             f"- Write crisp Markdown notes with ### Why in News, ### Core Provisions & Data, and ### Static Syllabus Link.\n"
             f"- Keep all statutory/institutional facts current as of {today_str} (e.g., include recent expansions like PM-JAY 70+ universal senior coverage, enacted laws like ANRF Act 2023, etc.).\n"
             f"- Do NOT include a Sources section in reading_notes_markdown (it is appended automatically).\n"
-            f"- Generate 0 Mains questions if purely Prelims factual, 1 for focused policy topics, or 2 if it genuinely spans two distinct GS angles.",
+            f"- Generate 0 Mains questions if purely Prelims factual, 1 for focused policy topics, or 2 if it genuinely spans two distinct GS angles."
+            f"- Generate 0, 1, or 2 Mains questions depending on GS depth.\n"
+            f"- CRITICAL MAINS FRAMING RULES:\n"
+            f"  * Frame each question around the underlying structural issue, economic mechanism, or named policy instrument—do NOT write 'in the Union Budget 2026-27', 'in the Economic Survey', or 'recently in news' inside the question text.\n"
+            f"  * Write prompts where the latest Budget/news data belongs in the candidate's answer (outline), not spoon-fed in the question.\n"
+            f"  * Vary directives across questions (Discuss, Critically evaluate, Comment, Analyse, How far, Distinguish, Suggest measures) and include 2 distinct sub-demands for 250-word questions.",
             TopicPackage,
         )
 

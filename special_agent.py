@@ -499,7 +499,11 @@ def run(
             f"Instructions:\n"
             f"- Write crisp Markdown using ### Overview & Context, ### Key Figures, Provisions & Schemes, and ### Static Syllabus & Significance.\n"
             f"- Do NOT include a Sources section in reading_notes_markdown (appended automatically).\n"
-            f"- Generate 0, 1, or 2 Mains questions depending on GS depth.",
+            f"- Generate 0, 1, or 2 Mains questions depending on GS depth.\n"
+            f"- CRITICAL MAINS FRAMING RULES:\n"
+            f"  * Frame each question around the underlying structural issue, economic mechanism, or named policy instrument—do NOT write 'in the Union Budget 2026-27', 'in the Economic Survey', or 'recently in news' inside the question text.\n"
+            f"  * Write prompts where the latest Budget/news data belongs in the candidate's answer (outline), not spoon-fed in the question.\n"
+            f"  * Vary directives across questions (Discuss, Critically evaluate, Comment, Analyse, How far, Distinguish, Suggest measures) and include 2 distinct sub-demands for 250-word questions.",
             TopicPackage,
         )
 
