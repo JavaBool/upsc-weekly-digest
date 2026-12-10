@@ -248,7 +248,10 @@ def fetch_url_content(url: str, max_chars: int = 14000, timeout: int = 20) -> di
 
     text = re.sub(r"\s+", " ", text).strip()
     if not text:
+        print(f"  [WARN] Empty text extracted from {url} (content-type: {content_type})", flush=True)
         return None
+    if len(text) < 200:
+        print(f"  [WARN] Very short text ({len(text)} chars) from {url}; page may require JavaScript.", flush=True)
     return {"source": url, "text": text[:max_chars]}
 
 
@@ -365,7 +368,7 @@ def resolve_edition_id(mode: str, custom_id: str, today: datetime) -> str:
 def parse_list_arg(raw_value: str) -> list[str]:
     if not raw_value:
         return []
-    parts = re.split(r"[\n,]+", raw_value)
+    parts = re.split(r"[\s,]+", raw_value.strip())
     return [p.strip() for p in parts if p.strip()]
 
 
@@ -408,9 +411,19 @@ def run(
             print(f"      - Local file: {item['source']} ({len(item['text'])} chars)", flush=True)
 
     url_list = parse_list_arg(urls_raw)
+    print(f"      Parsed {len(url_list)} explicit URL(s) from input.", flush=True)
+
+    if not url_list and mode == "custom_urls" and not docs:
+        raise SystemExit(
+            "No URLs or local files were provided for mode='custom_urls'. "
+            "Paste one or more http(s) URLs into the workflow 'urls' field (or pass --urls / --files), "
+            "or choose 'budget', 'survey', or 'rbi_mpc' to auto-scan RSS feeds."
+        )
+
     if not url_list and mode != "custom_urls":
         print(f"      No explicit URLs provided; scanning RSS feeds for '{mode}' releases...", flush=True)
         url_list = discover_mode_urls(mode)
+        print(f"      Auto-discovered {len(url_list)} matching RSS URL(s).", flush=True)
 
     for url in url_list:
         item = fetch_url_content(url)
@@ -420,8 +433,8 @@ def run(
 
     if not docs:
         raise SystemExit(
-            f"No source documents retrieved for mode='{mode}'. "
-            f"Pass explicit URLs via --urls (or workflow input) or local files via --files."
+            f"Attempted {len(url_list)} URL(s) for mode='{mode}', but none returned readable text. "
+            f"Check the [WARN] lines above for HTTP blocks or parse errors."
         )
 
     source_bundle = ""
@@ -620,7 +633,7 @@ if __name__ == "__main__":
     parser.add_argument("--mode", choices=list(MODE_CONFIG.keys()), default="custom_urls")
     parser.add_argument("--edition-id", default="", help="Optional ID, e.g. 2027-BUDGET")
     parser.add_argument("--title", default="", help="Optional edition title")
-    parser.add_argument("--urls", default="", help="Comma or newline separated URLs (HTML or PDF)")
+    parser.add_argument("--urls", default="", help="Comma, space, or newline separated URLs (HTML or PDF)")
     parser.add_argument("--files", default="", help="Comma or newline separated local file paths")
     parser.add_argument("--quick-test", action="store_true", help="Limit Stage 2 to 2 themes")
     parser.add_argument("--force", action="store_true", help="Overwrite if edition_id already exists")

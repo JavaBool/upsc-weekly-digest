@@ -20,7 +20,7 @@ on:
         description: 'Optional Edition Title'
         type: string
       urls:
-        description: 'Comma-separated HTML or PDF URLs'
+        description: 'HTML/PDF URLs (required for custom_urls)'
         type: string
       force:
         description: 'Overwrite existing edition if ID exists'
