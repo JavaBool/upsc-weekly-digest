@@ -13,6 +13,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   generate-digest:
@@ -51,3 +53,7 @@ jobs:
           git commit -m "digest: update weekly UPSC archive"
           git pull --rebase origin main
           git push
+
+  deploy-pages:
+    needs: generate-digest
+    uses: ./.github/workflows/deploy_pages.yml

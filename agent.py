@@ -1,5 +1,6 @@
 import argparse
 import json
+import re
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -26,8 +27,14 @@ FEEDS = {
     "PIB_HQ": ("https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", "samples/pib.xml"),
     "RBI_Press": ("https://rbi.org.in/pressreleases_rss.xml", "samples/rbi.xml"),
     "RBI_Notif": ("https://rbi.org.in/notifications_rss.xml", None),
-    "IE_Explained": ("https://indianexpress.com/section/explained/feed/", None),
-    "IE_UPSC": ("https://indianexpress.com/section/upsc-current-affairs/feed/", None),
+    "IE_Explained": (
+        "https://news.google.com/rss/search?q=site:indianexpress.com/section/explained+when:7d&hl=en-IN&gl=IN&ceid=IN:en",
+        None,
+    ),
+    "IE_UPSC": (
+        "https://news.google.com/rss/search?q=site:indianexpress.com/section/upsc-current-affairs+when:7d&hl=en-IN&gl=IN&ceid=IN:en",
+        None,
+    ),
     "Hindu_National": ("https://www.thehindu.com/news/national/feeder/default.rss", None),
     "Hindu_SciTech": ("https://www.thehindu.com/sci-tech/feeder/default.rss", None),
 }
@@ -195,7 +202,8 @@ def fetch_rss_items(offline: bool = False, days: int = 7, per_feed_limit: int = 
                     continue
             title = entry.get("title", "").strip()
             link = entry.get("link", "").strip()
-            summary = entry.get("summary", "").strip().replace("\n", " ")[:220]
+            raw_summary = re.sub(r"<[^>]+>", " ", entry.get("summary", ""))
+            summary = re.sub(r"\s+", " ", raw_summary).strip()[:220]
             if title:
                 lines.append(f"[{name}] {title} | {summary} | {link}")
                 added += 1
@@ -388,7 +396,7 @@ def run(offline_rss: bool = False, quick_test: bool = False, force: bool = False
         f"   - VARY the correct answer across questions! Do NOT make every question 'Only two' with statements 1 & 2 true and 3 false. Mix 'Only one', 'Only two', 'All three', and vary which statement(s) contain the factual trap.\n"
         f"   - NEVER write obvious giveaway statements like 'X aims to streamline/harmonize guidelines'.\n"
         f"   - Verify all statutory/institutional facts as of {today_str}.\n"
-        f"3. RAPID-FIRE POINTERS: Compile 5 to 10 crisp UPSC Prelims bullets from the deep-dive topics AND high-yield factual nuggets in ADDITIONAL WEEKLY FEED HEADLINES (e.g., international bodies like Kimberley Process, APEDA/GI exports, ISRO/DRDO tests, species, indices, treaties).\n"
+        f"3. RAPID-FIRE POINTERS: Compile 5 to 10 crisp UPSC Prelims bullets from the deep-dive topics AND high-yield factual nuggets from ADDITIONAL WEEKLY FEED HEADLINES (e.g., international bodies like Kimberley Process, APEDA/GI exports, ISRO/DRDO tests, species, indices, treaties).\n"
         f"   - STRICTLY EXCLUDE drug busts, police/crime seizures, private media/corporate awards, and routine ceremonial events.\n\n"
         f"TOPICS:\n{json.dumps(topics_out, indent=2)}\n\n"
         f"MAINS QUESTIONS:\n{json.dumps(all_mains, indent=2)}\n\n"

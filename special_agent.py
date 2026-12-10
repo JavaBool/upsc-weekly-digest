@@ -35,9 +35,10 @@ FEEDS = {
     "PIB_HQ": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
     "RBI_Press": "https://rbi.org.in/pressreleases_rss.xml",
     "RBI_Notif": "https://rbi.org.in/notifications_rss.xml",
-    "IE_Explained": "https://indianexpress.com/section/explained/feed/",
-    "IE_UPSC": "https://indianexpress.com/section/upsc-current-affairs/feed/",
     "Hindu_National": "https://www.thehindu.com/news/national/feeder/default.rss",
+    "Hindu_Business": "https://www.thehindu.com/business/feeder/default.rss",
+    "Hindu_Economy": "https://www.thehindu.com/business/Economy/feeder/default.rss",
+    "Hindu_SciTech": "https://www.thehindu.com/sci-tech/feeder/default.rss",
 }
 
 MODE_CONFIG = {

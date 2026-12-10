@@ -29,6 +29,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   generate-special-edition:
@@ -73,3 +75,7 @@ jobs:
           git commit -m "digest: add special edition archive"
           git pull --rebase origin main
           git push
+
+  deploy-pages:
+    needs: generate-special-edition
+    uses: ./.github/workflows/deploy_pages.yml
