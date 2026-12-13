@@ -1,0 +1,446 @@
+{
+  "archive_id": "2026-W50",
+  "generated_at": "2026-12-13T17:38:42.086074+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "stats": {
+    "topic_count": 5,
+    "mains_count": 8,
+    "prelims_count": 3
+  },
+  "topics": [
+    {
+      "topic_id": "2026-W50-T1",
+      "title": "National Military Drone Technology Center Launched at IIT Kanpur",
+      "cluster": "Defence Indigenization & DRDO",
+      "priority_domain": "DRDO",
+      "gs_papers": [
+        "GS3"
+      ],
+      "keywords": [
+        "National Military Drone Technology Center",
+        "IIT Kanpur",
+        "Defence Indigenization",
+        "DRDO",
+        "Unmanned Aerial Vehicles",
+        "Aatmanirbhar Bharat"
+      ],
+      "mains_depth_rationale": "The topic deals with defense indigenization, academic-military collaboration, and technological self-reliance, which is well-suited for a single comprehensive analytical question under GS Paper III.",
+      "sources": [
+        "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2349082"
+      ]
+    },
+    {
+      "topic_id": "2026-W50-T2",
+      "title": "India and Canada Conclude Negotiations for Comprehensive Economic Partnership Agreement",
+      "cluster": "India Foreign Policy & Neighbourhood",
+      "priority_domain": "General",
+      "gs_papers": [
+        "GS2",
+        "GS3"
+      ],
+      "keywords": [
+        "CEPA",
+        "India-Canada Relations",
+        "Bilateral Trade",
+        "Market Access",
+        "Economic Diplomacy"
+      ],
+      "mains_depth_rationale": "This topic merits 2 distinct Mains questions as it spans geopolitical and diplomatic dimensions under GS2, as well as trade, supply chain integration, and economic impacts under GS3.",
+      "sources": [
+        "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2349110",
+        "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2349028",
+        "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348977",
+        "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348953"
+      ]
+    },
+    {
+      "topic_id": "2026-W50-T3",
+      "title": "RBI Issues Guidance on Responsible Adoption of Artificial Intelligence in the Financial Sector",
+      "cluster": "Artificial Intelligence & Tech Governance",
+      "priority_domain": "AI",
+      "gs_papers": [
+        "GS2",
+        "GS3"
+      ],
+      "keywords": [
+        "RBI",
+        "Artificial Intelligence",
+        "Financial Sector",
+        "Algorithmic Bias",
+        "Data Security",
+        "Fintech Governance"
+      ],
+      "mains_depth_rationale": "The topic spans both regulatory governance (GS2) and technology adoption with financial stability risks (GS3), making it ideal for 2 distinct Mains questions.",
+      "sources": [
+        "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0"
+      ]
+    },
+    {
+      "topic_id": "2026-W50-T4",
+      "title": "RBI Issues Draft Amendment Directions on Internal Grievance Redress Mechanism for Regulated Entities",
+      "cluster": "Monetary Policy, RBI & Banking",
+      "priority_domain": "RBI",
+      "gs_papers": [
+        "GS2",
+        "GS3"
+      ],
+      "keywords": [
+        "RBI",
+        "Internal Grievance Redress",
+        "Regulated Entities",
+        "Banking Ombudsman",
+        "Consumer Protection",
+        "Financial Inclusion"
+      ],
+      "mains_depth_rationale": "The topic deals with regulatory governance and consumer protection in the banking sector, making it suitable for 1 focused policy-oriented Mains question.",
+      "sources": [
+        "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64187"
+      ]
+    },
+    {
+      "topic_id": "2026-W50-T5",
+      "title": "High Powered Committee Report Cautions Against Luxury Real Estate Development in Fragile Aravallis",
+      "cluster": "Climate Change, Energy & Biodiversity",
+      "priority_domain": "General",
+      "gs_papers": [
+        "GS1",
+        "GS3"
+      ],
+      "keywords": [
+        "Aravalli Hills",
+        "High Powered Committee",
+        "Luxury Real Estate",
+        "Ecological Conservation",
+        "Desertification",
+        "Sustainable Urban Planning"
+      ],
+      "mains_depth_rationale": "This topic merits 2 distinct Mains questions as it encompasses both the physical geography and ecological significance of mountain ecosystems (GS1) and the challenges of sustainable urban planning, environmental governance, and developmental pressures (GS3).",
+      "sources": [
+        "https://www.thehindu.com/news/national/fragile-aravallis-cannot-be-prey-to-luxury-real-estate-development-says-hpc-report/article71811513.ece"
+      ]
+    }
+  ],
+  "mains_questions": [
+    {
+      "id": "2026-W50-T5-M1",
+      "generation_context": {
+        "week_id": "2026-W50",
+        "topic_id": "2026-W50-T5",
+        "cluster": "Climate Change, Energy & Biodiversity",
+        "priority_domain": "General"
+      },
+      "paper": "GS1",
+      "word_limit": 250,
+      "directive": "Discuss",
+      "angle": "Geographical and Ecological Significance",
+      "question": "Discuss the ecological significance of the Aravalli mountain range in modulating the climate of northern India and examine the environmental threats posed by unregulated anthropogenic activities.",
+      "outline": {
+        "intro": "Define the Aravalli range as one of the oldest fold mountains and highlight its role as a natural climatic and geographical barrier.",
+        "body_dimensions": [
+          "Role as a green wall preventing the eastward migration of the Thar Desert.",
+          "Significance as a major catchment and aquifer recharge zone for northern India.",
+          "Threats from unregulated mining, real estate encroachment, and forest fragmentation.",
+          "Impact on local biodiversity and wildlife corridors."
+        ],
+        "way_forward": "Emphasize strict enforcement of ecological zoning, afforestation initiatives, and coordinated inter-state policies between Haryana, Rajasthan, and Delhi."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 1,
+      "priority_tier": "Must Write (Top 2)",
+      "ranking_reason": "Addresses the ecological significance and physical geography of the Aravalli hill range, a high-yield environmental and geographical theme frequently tested in UPSC Mains GS1."
+    },
+    {
+      "id": "2026-W50-T2-M1",
+      "generation_context": {
+        "week_id": "2026-W50",
+        "topic_id": "2026-W50-T2",
+        "cluster": "India Foreign Policy & Neighbourhood",
+        "priority_domain": "General"
+      },
+      "paper": "GS2",
+      "word_limit": 250,
+      "directive": "Critically evaluate",
+      "angle": "Geopolitical and Strategic Implications",
+      "question": "Critically evaluate the strategic significance of comprehensive economic agreements between India and North American democracies in navigating shifting geopolitical realignments and securing supply chain resilience.",
+      "outline": {
+        "intro": "Define the evolution of India-Canada economic engagement and the strategic importance of institutionalizing trade frameworks like CEPA amidst global supply chain diversification.",
+        "body_dimensions": [
+          "Diversification of strategic partnerships and reduction of economic dependencies on single geographies.",
+          "Balancing geopolitical friction with pragmatic economic diplomacy and people-to-people ties.",
+          "Leveraging trade agreements for enhanced technological collaboration and critical mineral security."
+        ],
+        "way_forward": "Emphasize institutional trust-building, transparent dispute resolution, and insulating economic ties from geopolitical volatilities to ensure long-term stability."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 2,
+      "priority_tier": "Must Write (Top 2)",
+      "ranking_reason": "Focuses on geopolitical realignments, bilateral economic agreements, and supply chain resilience under GS2, highly relevant for international relations."
+    },
+    {
+      "id": "2026-W50-T3-M1",
+      "generation_context": {
+        "week_id": "2026-W50",
+        "topic_id": "2026-W50-T3",
+        "cluster": "Artificial Intelligence & Tech Governance",
+        "priority_domain": "AI"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Critically evaluate",
+      "angle": "Technology and Financial Stability",
+      "question": "Critically evaluate the implications of deploying Artificial Intelligence and Machine Learning models in the financial sector, highlighting the associated systemic risks and regulatory challenges.",
+      "outline": {
+        "intro": "Define the growing integration of AI/ML in banking and financial services (algorithmic trading, credit underwriting, fraud detection).",
+        "body_dimensions": [
+          "Systemic risk of flash crashes and correlated algorithmic failures.",
+          "Issue of 'black box' decision making and lack of model explainability.",
+          "Algorithmic bias leading to financial exclusion and discriminatory lending.",
+          "Cybersecurity vulnerabilities and concentration risks with third-party vendors."
+        ],
+        "way_forward": "Implement proactive regulatory guidelines such as those by the RBI, enforce continuous model auditing, and maintain human-in-the-loop oversight."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 3,
+      "priority_tier": "Good Practice",
+      "ranking_reason": "Covers financial technology governance, systemic AI risks, and stability in the banking sector under GS3."
+    },
+    {
+      "id": "2026-W50-T1-M1",
+      "generation_context": {
+        "week_id": "2026-W50",
+        "topic_id": "2026-W50-T1",
+        "cluster": "Defence Indigenization & DRDO",
+        "priority_domain": "DRDO"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Examine",
+      "angle": "Defence Indigenization and Technology",
+      "question": "Examine the role of premier academic institutions in fostering military technology indigenization. How can bridging the gap between institutional research and defense manufacturing strengthen national security and technological self-reliance?",
+      "outline": {
+        "intro": "Define the significance of institutional hubs like the National Military Drone Technology Center at IIT Kanpur in driving defense research and development (R&D) indigenization in India.",
+        "body_dimensions": [
+          "Reduction of import dependency for critical military hardware and UAVs through indigenous design and development.",
+          "Leveraging the expertise of academia and startups (via iDEX and DRDO partnerships) to accelerate innovation in AI, swarm robotics, and stealth tech.",
+          "Addressing supply chain vulnerabilities and geopolitical export restrictions on sensitive military components.",
+          "Challenges in technology transfer, bureaucratic delays in procurement, and bridging the 'Valley of Death' between prototype development and mass production."
+        ],
+        "way_forward": "Strengthen public-private partnerships, ensure sustained funding for defense R&D, streamline procurement procedures for startups, and foster export-oriented defense manufacturing to achieve Aatmanirbhar Bharat."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 4,
+      "priority_tier": "Good Practice",
+      "ranking_reason": "Explores defense indigenization, academic-military collaboration, and technological self-reliance under GS3."
+    },
+    {
+      "id": "2026-W50-T5-M2",
+      "generation_context": {
+        "week_id": "2026-W50",
+        "topic_id": "2026-W50-T5",
+        "cluster": "Climate Change, Energy & Biodiversity",
+        "priority_domain": "General"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Critically evaluate",
+      "angle": "Urbanization vs Ecological Conservation",
+      "question": "Critically evaluate the conflict between rapid luxury real estate expansion and environmental conservation in fragile ecosystems, suggesting measures to harmonize urban growth with ecological preservation.",
+      "outline": {
+        "intro": "Highlight the tension between real estate-led economic growth and the preservation of fragile ecological zones like the Aravallis.",
+        "body_dimensions": [
+          "Economic drivers of luxury real estate in peri-urban and eco-sensitive zones.",
+          "Consequences of concrete sprawl on urban microclimates, flash floods, and groundwater depletion.",
+          "Inadequacy of current regulatory frameworks and enforcement mechanisms in halting illegal constructions."
+        ],
+        "way_forward": "Suggest stringent Environmental Impact Assessments (EIA), stricter penalties for ecological violations, and promotion of sustainable green building standards."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 5,
+      "priority_tier": "Good Practice",
+      "ranking_reason": "Examines the conflict between luxury real estate expansion and environmental preservation in fragile ecosystems."
+    },
+    {
+      "id": "2026-W50-T2-M2",
+      "generation_context": {
+        "week_id": "2026-W50",
+        "topic_id": "2026-W50-T2",
+        "cluster": "India Foreign Policy & Neighbourhood",
+        "priority_domain": "General"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Analyze",
+      "angle": "Economic Impacts and Market Access",
+      "question": "Analyze how bilateral comprehensive economic partnership agreements impact domestic manufacturing competitiveness, services export potential, and integration into global value chains.",
+      "outline": {
+        "intro": "Highlight the role of free trade and comprehensive economic partnership agreements in expanding India's export footprint and stimulating domestic industrial growth.",
+        "body_dimensions": [
+          "Opportunities for Indian service sector professionals through streamlined work visa and market access provisions.",
+          "Challenges for domestic manufacturing sectors facing import competition under phased tariff reductions.",
+          "Potential for foreign direct investment inflows and integration into global value chains, particularly in green tech and critical minerals."
+        ],
+        "way_forward": "Suggest measures to strengthen domestic export competitiveness, enhance quality standards, and utilize trade defense mechanisms effectively."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 6,
+      "priority_tier": "Read Outline Only",
+      "ranking_reason": "Deals with bilateral trade impacts on domestic manufacturing and global value chains."
+    },
+    {
+      "id": "2026-W50-T4-M1",
+      "generation_context": {
+        "week_id": "2026-W50",
+        "topic_id": "2026-W50-T4",
+        "cluster": "Monetary Policy, RBI & Banking",
+        "priority_domain": "RBI"
+      },
+      "paper": "GS3",
+      "word_limit": 250,
+      "directive": "Examine",
+      "angle": "Banking sector reforms and consumer protection",
+      "question": "Examine the role of robust internal grievance redress mechanisms in mitigating systemic risks and enhancing consumer trust in the Indian banking sector. Discuss the structural challenges in grievance handling by regulated entities.",
+      "outline": {
+        "intro": "Define Internal Grievance Redress (IGR) and its significance as the first line of defense for consumer protection in banking.",
+        "body_dimensions": [
+          "Need for robust IGR: Reducing burden on Banking Ombudsman, building financial trust, and ensuring fair treatment of vulnerable customers.",
+          "Structural challenges: Lack of root-cause analysis, delayed turnaround times, inadequate digital infrastructure, and resistance at the branch level.",
+          "Role of regulatory oversight: How RBI's draft guidelines aim to enforce accountability and institutionalize consumer-centric banking."
+        ],
+        "way_forward": "Suggest adoption of advanced analytics, AI-driven complaint tracking, regular capacity building for front-line staff, and board-level monitoring to make grievance redress more effective."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 7,
+      "priority_tier": "Read Outline Only",
+      "ranking_reason": "Focuses on internal grievance redress mechanisms and consumer protection in the banking sector."
+    },
+    {
+      "id": "2026-W50-T3-M2",
+      "generation_context": {
+        "week_id": "2026-W50",
+        "topic_id": "2026-W50-T3",
+        "cluster": "Artificial Intelligence & Tech Governance",
+        "priority_domain": "AI"
+      },
+      "paper": "GS2",
+      "word_limit": 150,
+      "directive": "Discuss",
+      "angle": "Regulatory Governance",
+      "question": "Discuss the role of financial sector regulators in balancing technological innovation with consumer protection and data security.",
+      "outline": {
+        "intro": "Highlight how rapid fintech innovations outpace traditional legal frameworks, necessitating adaptive regulatory postures.",
+        "body_dimensions": [
+          "Balancing the promotion of financial inclusion through tech with the protection of consumer rights.",
+          "Enforcing stringent data privacy, informed consent, and accountability standards on financial institutions."
+        ],
+        "way_forward": "Adopt a principle-based and agile regulatory sandbox approach to foster responsible innovation while safeguarding macroeconomic stability."
+      },
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      },
+      "rank": 8,
+      "priority_tier": "Read Outline Only",
+      "ranking_reason": "A concise 150-word question on regulatory governance and technology adoption."
+    }
+  ],
+  "prelims_mcqs": [
+    {
+      "id": "2026-W50-PRE-01",
+      "source_topic_id": "2026-W50-T5",
+      "subject": "Geography",
+      "question_type": "Multi-Statement",
+      "question": "Consider the following statements regarding the Aravalli mountain range: 1. They are among the oldest fold mountains in the world formed during the Proterozoic eon. 2. The range spans exclusively across the states of Rajasthan and Haryana. 3. They act as a major ecological barrier preventing the eastward extension of the Thar Desert. How many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer_index": 1,
+      "explanation": "Statement 1 is correct: The Aravallis are ancient fold mountains formed during the Proterozoic eon. Statement 2 is incorrect: The Aravalli range spans across Gujarat, Rajasthan, Haryana, and Delhi. Statement 3 is correct: They act as a natural barrier checking the expansion of the Thar Desert into the Indo-Gangetic plains. Thus, only two statements are correct.",
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      }
+    },
+    {
+      "id": "2026-W50-PRE-02",
+      "source_topic_id": "2026-W50-T3",
+      "subject": "Economy",
+      "question_type": "Multi-Statement",
+      "question": "With reference to artificial intelligence adoption and regulation in the Indian financial sector, consider the following statements: 1. Explainability in AI refers to the transparency of how a machine learning model reaches a specific decision. 2. Algorithmic bias in financial lending is exclusively caused by real-time transaction failures rather than historical training data. 3. Regulatory sandboxes enable fintech firms to test innovations in a live, controlled environment. How many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer_index": 1,
+      "explanation": "Statement 1 is correct: Explainability allows auditing and understanding model outputs. Statement 2 is incorrect: Algorithmic bias typically arises from historical training data reflecting past societal or systemic prejudices. Statement 3 is correct: Regulatory sandboxes facilitate live small-scale testing of innovations under supervision. Thus, only two statements are correct.",
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      }
+    },
+    {
+      "id": "2026-W50-PRE-03",
+      "source_topic_id": "2026-W50-T1",
+      "subject": "SciTech",
+      "question_type": "Multi-Statement",
+      "question": "Consider the following statements regarding defense indigenization frameworks in India: 1. The Innovations for Defence Excellence (iDEX) framework aims to engage industries and startups in developing advanced military technology. 2. The DRDO functions independently without any academic or private sector collaborations. 3. Unmanned Aerial Vehicle (UAV) swarm intelligence and autonomous navigation are key focus areas for modern military indigenization. How many of the statements given above are correct?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer_index": 1,
+      "explanation": "Statement 1 is correct: iDEX engages startups and MSMEs for defense innovation. Statement 2 is incorrect: DRDO actively collaborates with academic institutions (like IITs) and private industries. Statement 3 is correct: Swarm intelligence and autonomous navigation represent vital modern UAV capabilities. Thus, only two statements are correct.",
+      "exam_audit": {
+        "matched_exam_year": null,
+        "actual_question_id": null,
+        "similarity_score": null
+      }
+    }
+  ],
+  "prelims_rapid_fire": [
+    "The National Military Drone Technology Center has been established at IIT Kanpur to boost indigenous UAV and counter-drone systems.",
+    "The Aravalli mountain range represents one of the oldest fold mountain systems globally, formed during the Proterozoic eon.",
+    "The Reserve Bank of India regulates banking entities and financial technology deployment under the RBI Act, 1934 and the Banking Regulation Act, 1949.",
+    "Explainability in artificial intelligence models is critical for ensuring accountability and tracing decision pathways in automated financial underwriting.",
+    "A regulatory sandbox framework provides fintech entities with a controlled environment to conduct live, small-scale testing of emerging products.",
+    "India and Canada have concluded negotiations for a Comprehensive Economic Partnership Agreement (CEPA) covering merchandise, services, and investment chapters.",
+    "The Raigad-Pen Growth Centre is proposed to be developed as India's first plug-and-play public-private partnership city under Mumbai 3.0."
+  ]
+}
